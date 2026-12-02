@@ -5,6 +5,9 @@ import eslint_config from 'eslint/config'
 import typescript_eslint from 'typescript-eslint'
 
 
+import type_spacing from '#plugin/eslint/type-spacing'
+
+
 
 
 export default eslint_config.defineConfig(
@@ -36,17 +39,45 @@ export default eslint_config.defineConfig(
 
 		plugins: {
 			'@stylistic': stylistic,
+			'type_spacing': type_spacing,
 
 		},
 
 		rules: {
-			"@stylistic/array-bracket-newline": [
+			// 已废弃的 array-bracket-*、object-curly-* 统一由 list-style 接管：
+			// 单行列表只校验括号内空格，多行列表要求逐项换行；import/export 的花括号保持单行，
+			// 与旧的 ImportDeclaration/ExportDeclaration: never 一致。
+			// 圆括号仍由 space-in-parens 负责（保留相邻括号间加空格的风格），尖括号保持原样，
+			// 因此 `()` 与 `<>` 在 list-style 中关闭。
+			"@stylistic/list-style": [
 				"error",
-				"consistent"
-			],
-			"@stylistic/array-bracket-spacing": [
-				"error",
-				"never"
+				{
+					"singleLine": {
+						"spacing": "never"
+					},
+					"multiLine": {
+						"minItems": 0
+					},
+					"overrides": {
+						"()": "off",
+						"<>": "off",
+						"{}": {
+							"singleLine": {
+								"spacing": "always"
+							}
+						},
+						"ExportNamedDeclaration": {
+							"multiLine": {
+								"minItems": 2147483647
+							}
+						},
+						"ImportDeclaration": {
+							"multiLine": {
+								"minItems": 2147483647
+							}
+						}
+					}
+				}
 			],
 			"@stylistic/arrow-parens": [
 				"warn",
@@ -75,10 +106,6 @@ export default eslint_config.defineConfig(
 				"error",
 				"never"
 			],
-			"@stylistic/function-paren-newline": [
-				"warn",
-				"consistent"
-			],
 			"@stylistic/generator-star-spacing": [
 				"error",
 				"both"
@@ -101,7 +128,8 @@ export default eslint_config.defineConfig(
 						"returnType": 0
 					},
 					"ignoredNodes": [
-						"CallExpression > TSTypeParameterInstantiation"
+						"CallExpression > TSTypeParameterInstantiation",
+						"TSTypePredicate > *"
 					],
 					"ImportDeclaration": "first",
 					"ObjectExpression": "first",
@@ -169,20 +197,6 @@ export default eslint_config.defineConfig(
 				}
 			],
 			"@stylistic/no-whitespace-before-property": "error",
-			"@stylistic/object-curly-newline": [
-				"error",
-				{
-					"ExportDeclaration": "never",
-					"ImportDeclaration": "never",
-					"ObjectPattern": {
-						"multiline": true
-					}
-				}
-			],
-			"@stylistic/object-curly-spacing": [
-				"warn",
-				"always"
-			],
 			"@stylistic/operator-linebreak": [
 				"error",
 				"before"
@@ -264,8 +278,10 @@ export default eslint_config.defineConfig(
 			],
 			"@stylistic/semi-spacing": "warn",
 			"@stylistic/space-before-blocks": "warn",
+			// 声明与方法统一写成 `name <T> (...)`：泛型与参数括号之间必须留空格；
+			// 调用处保持 `name<T>(...)`，由下方 function-call-spacing 的 never 约束。
 			"@stylistic/space-before-function-paren": [
-				"warn",
+				"error",
 				"always"
 			],
 			"@stylistic/space-in-parens": [
@@ -286,6 +302,8 @@ export default eslint_config.defineConfig(
 				"always"
 			],
 			"@stylistic/type-annotation-spacing": "off",
+			// 该规则会同时约束 `<T>` 内部空格与调用处 `name<T>` 的空格，与现有 `Array<Record<...> >`、
+			// `name<T>(...)` 写法冲突（约 84 处），泛型后的空格改由 space-before-function-paren 负责。
 			"@stylistic/type-generic-spacing": "off",
 			"@stylistic/wrap-iife": [
 				"error",
@@ -376,6 +394,9 @@ export default eslint_config.defineConfig(
 			"@typescript-eslint/no-unnecessary-boolean-literal-compare": "off",
 			"@typescript-eslint/no-unnecessary-condition": "off",
 			"@typescript-eslint/no-unnecessary-type-parameters": "off",
+			// Mongoose Schema、数字枚举等既有写法会被该规则误判，保持现有代码风格。
+			"@typescript-eslint/no-unsafe-class-instance-assignment": "off",
+			"@typescript-eslint/no-unsafe-enum-assignment": "off",
 			"@typescript-eslint/no-unused-vars": [
 				"warn",
 				{
@@ -445,6 +466,8 @@ export default eslint_config.defineConfig(
 					"properties": false
 				}
 			],
+			// 声明处强制 `name <T> (...)`，调用处保持 `name<T>(...)`。
+			"type_spacing/type-parameter-spacing": "error",
 			"no-array-constructor": "error",
 			"no-caller": "error",
 			"no-continue": "off",

@@ -48,8 +48,8 @@ export type InferOptiond
 >
 	= K extends P
 		? [chain: C, option?: O]
-			// eslint-disable-next-line @stylistic/type-named-tuple-spacing
-		: [chain: C, option : O & { rename: K } ]
+		// eslint-disable-next-line @stylistic/type-named-tuple-spacing
+		: [chain: C, option : O & { rename: K }]
 
 
 export type PagerSuspect = {
@@ -546,7 +546,7 @@ export class Clue
 	}
 
 	signed
-	<N extends PropertyKey>(name: N): Clue<T, N>
+	<N extends PropertyKey> (name: N): Clue<T, N>
 	{
 		return new Clue<T, N>(
 			this.#message, this.#reagent, { signed: name, linker: this.#linker },
@@ -832,7 +832,7 @@ export class Text
 
 
 	static match
-	<T extends string>(regex: string | RegExp): Clue<T>
+	<T extends string> (regex: string | RegExp): Clue<T>
 	{
 		if (detective.is_string(regex) )
 		{
@@ -857,7 +857,7 @@ export class Text
 	}
 
 
-	static include<T extends string>(value: string[]): Clue<T>
+	static include <T extends string> (value: string[]): Clue<T>
 	{
 		return Clue.infer<T>(
 			`is does not include ${value.toString()}`,
@@ -1304,7 +1304,7 @@ export class Pager
 	}
 
 	static match
-	<T extends string>(value: string, ...keyword: structure.UnionToTuple<T>): Keyword<T>
+	<T extends string> (value: string, ...keyword: structure.UnionToTuple<T>): Keyword<T>
 	{
 		// eslint-disable-next-line @typescript-eslint/explicit-function-return-type
 		let map = (k: unknown) => ({ [k as string]: new RegExp(value) })
@@ -1373,7 +1373,7 @@ export class Pager
 
 	static async search
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	<T extends string>(model: mongoose.Model<any>, keyword: Keyword<T>): Promise<mongoose.Types.ObjectId[]>
+	<T extends string> (model: mongoose.Model<any>, keyword: Keyword<T>): Promise<mongoose.Types.ObjectId[]>
 	{
 		let doc = await model.find(
 			{ $or: keyword as Array<Record<string, RegExp> > },
@@ -1387,7 +1387,7 @@ export class Pager
 	}
 
 	static increase
-	<T extends object>(value: T[], key: keyof structure.GetProperty<T, number>): number
+	<T extends object> (value: T[], key: keyof structure.GetProperty<T, number>): number
 	{
 		if (value.length < 1)
 		{
@@ -1420,7 +1420,7 @@ export class Pager
 
 
 
-export async function infer<T> (target: unknown, chain: Clue<T>, default_?: T): Promise<T>
+export async function infer <T> (target: unknown, chain: Clue<T>, default_?: T): Promise<T>
 {
 	try
 	{
@@ -1443,13 +1443,13 @@ export async function infer<T> (target: unknown, chain: Clue<T>, default_?: T): 
 
 }
 
-export function capture<T extends Record<PropertyKey, unknown> > (target: unknown): Dossier<T>
+export function capture <T extends Record<PropertyKey, unknown> > (target: unknown): Dossier<T>
 {
 	return new Dossier<T>(target)
 
 }
 
-export function fritter<T extends Record<PropertyKey, unknown> > (): Pager<T>
+export function fritter <T extends Record<PropertyKey, unknown> > (): Pager<T>
 {
 	return new Pager<T>()
 

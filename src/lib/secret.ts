@@ -324,6 +324,20 @@ class AESManager
 
 	}
 
+	/**
+	 * 计算 PKCS#7 填充后的数据长度
+	 */
+	static pkcs7_padded_length (length: number): number
+	{
+		let repair = AES.pkcs7_block_size - (
+			(AES.pkcs7_playload_length + length) % AES.pkcs7_block_size
+
+		)
+
+		return AES.pkcs7_playload_length + length + repair
+
+	}
+
 	static pkcs7_pad (plain: Buffer): Buffer
 	{
 		// 载荷
@@ -333,10 +347,7 @@ class AESManager
 		payload.writeUInt32BE(plain.length, AES.pkcs7_plain_length_offset)
 
 		// 补位长度
-		let repair = AES.pkcs7_block_size - (
-			(AES.pkcs7_playload_length + plain.length) % AES.pkcs7_block_size
-
-		)
+		let repair = AES.pkcs7_padded_length(plain.length) - AES.pkcs7_playload_length - plain.length
 
 		// 补位
 		let repair_ = Buffer.alloc(repair, repair)
@@ -566,19 +577,23 @@ class AES_AEAD extends AESManager implements AESCryptoManager
 	{
 		value = AESManager.normalized(value, 'utf8')
 
+		// CCM 需预先声明明文长度，填充路径要按填充后的长度计算
+		let plaintext_length = is_padding
+			? AESManager.pkcs7_padded_length(value.length)
+			: value.length
+
 		let pipeline = new Encrypt(this.algorithm, this.key, this.iv)
 
 		pipeline.replace(
 			'create',
 
-			this.#cipher_create_handler(this.#aad, this.#auth_tag_length, value.length),
+			this.#cipher_create_handler(this.#aad, this.#auth_tag_length, plaintext_length),
 
 		)
 
 		pipeline.replace(
 			'concat',
 
-			// eslint-disable-next-line @typescript-eslint/unbound-method
 			this.#cipher_concat_handler as CryptoPipelineConcatHandler,
 
 		)
@@ -599,13 +614,22 @@ class AES_AEAD extends AESManager implements AESCryptoManager
 	{
 		value = AESManager.normalized(value, 'hex')
 
+		if (value.length < this.#auth_tag_length)
+		{
+			throw new reply.BadRequest('the length of the payload must not be less than the auth tag.')
+
+		}
+
 		let pipeline = new Decrypt(this.algorithm, this.key, this.iv)
 
 
 		pipeline.replace(
 			'create',
 
-			this.#decipher_create_handler(this.#aad, this.#auth_tag_length, value.length),
+			// CCM 的 plaintextLength 取密文长度，需从载荷中剔除认证标签
+			this.#decipher_create_handler(
+				this.#aad, this.#auth_tag_length, value.length - this.#auth_tag_length,
+			),
 
 		)
 

@@ -134,6 +134,27 @@ mocha.describe(
 		)
 
 
+		mocha.it(
+			'should reject a payload shorter than the auth tag',
+
+			// eslint-disable-next-line @typescript-eslint/require-await
+			async () =>
+			{
+				let aes = new secret.AES_256_CCM()
+
+
+				chai.expect(
+					() => aes.decrypt(Buffer.alloc(8) ),
+
+				)
+					.throw('the length of the payload must not be less than the auth tag.')
+
+
+			},
+
+		)
+
+
 	},
 
 )

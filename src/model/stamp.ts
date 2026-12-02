@@ -262,7 +262,7 @@ export function encrypt
 /**
  * 解密
  */
-export function decrypt<T = null> (cypher: string): Mailer<T>
+export function decrypt <T = null> (cypher: string): Mailer<T>
 {
 	// eslint-disable-next-line no-useless-assignment
 	let payload: unknown = null

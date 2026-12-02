@@ -8,7 +8,10 @@ import * as schema from '../lib/schema.js'
 
 export enum Mode
 {
-	'普通', '管理', '接口', '系统',
+	'普通',
+	'管理',
+	'接口',
+	'系统',
 
 }
 

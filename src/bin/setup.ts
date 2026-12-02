@@ -136,11 +136,16 @@ async function open_ssl_create_https_certificate (): Promise<null | number>
 		'openssl',
 
 		[
-			'req', '-x509',
-			'-out', 'pem',
-			'-keyout', 'key',
-			'-newkey', 'rsa:2048',
-			'-nodes', '-sha256',
+			'req',
+			'-x509',
+			'-out',
+			'pem',
+			'-keyout',
+			'key',
+			'-newkey',
+			'rsa:2048',
+			'-nodes',
+			'-sha256',
 		],
 
 		{ cwd: app.cert_dirname, stdio: 'inherit' },

@@ -97,7 +97,9 @@ export function create (...bundle: HandlerBundle): express.Application
 	const app = express()
 
 	app.use(
-		...base_behavior_bundle, ...bundle, ...abnormal_feedback_bundle,
+		...base_behavior_bundle,
+		...bundle,
+		...abnormal_feedback_bundle,
 
 	)
 

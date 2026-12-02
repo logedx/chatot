@@ -285,7 +285,7 @@ export class NotFound<L extends i18n.Language = 'en'> extends Exception<L>
 
 	readonly errno = 404
 
-	static asserts<T>
+	static asserts <T>
 	(value: T, message: string | i18n.Speech): asserts value is Exclude<T, null | undefined>
 	{
 		if (detective.is_empty(value) )

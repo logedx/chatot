@@ -35,7 +35,7 @@ declare global
 			stdio(e: unknown): void
 			issue(fn: () => unknown): void
 
-			expose<T extends string>(name: Expose<T>, value: string | string[]): void
+			expose <T extends string> (name: Expose<T>, value: string | string[]): void
 
 		}
 

@@ -232,7 +232,11 @@ export class APIv3
 		return {
 			...defend.serial,
 
-			nonce, timestamp, stringify, plain, signature,
+			nonce,
+			timestamp,
+			stringify,
+			plain,
+			signature,
 
 		}
 
