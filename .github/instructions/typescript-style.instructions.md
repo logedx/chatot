@@ -1,11 +1,7 @@
 ---
 description: "Use when editing TypeScript, ESM imports, lint fixes, refactors, new backend code, or test files in chatot. Covers the repository's required formatting, naming, import, and export style."
 name: "Chatot TypeScript Style"
-applyTo:
-  - "index.ts"
-  - "src/**/*.ts"
-  - "bin/**/*.ts"
-  - "test/**/*.ts"
+applyTo: "index.ts, src/**/*.ts, bin/**/*.ts, test/**/*.ts"
 ---
 # Chatot TypeScript Style
 
@@ -27,6 +23,7 @@ applyTo:
 - 现有代码会保留对象字面量与 schema 字段的对齐排版；修改这些片段时保持原有对齐与空行节奏，不要改成紧凑写法。
 - 逻辑判断优先复用现成探测函数与断言能力，例如 `detective.is_*`、`reply.*.asserts(...)`，不要重复发明同类判定工具。
 - 现有文件常通过空行分段表达逻辑块；追加逻辑时延续这种节奏，避免把多个步骤压成一段。
+- 换行、间距与对齐的视觉品质同时遵循 [优雅与美感规范](elegance.instructions.md) 的「视觉呈现」节。
 
 ## 直接参考
 

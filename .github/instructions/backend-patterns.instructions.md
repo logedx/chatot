@@ -1,13 +1,7 @@
 ---
 description: "Use when editing Express routers, Mongoose models, schema definitions, store modules, request parsing, error handling, or new backend features in chatot. Covers established backend structure and domain patterns."
 name: "Chatot Backend Patterns"
-applyTo:
-  - "src/router/**/*.ts"
-  - "src/model/**/*.ts"
-  - "src/schema/**/*.ts"
-  - "src/store/**/*.ts"
-  - "src/lib/**/*.ts"
-  - "src/helper/**/*.ts"
+applyTo: "src/router/**/*.ts, src/model/**/*.ts, src/schema/**/*.ts, src/store/**/*.ts, src/lib/**/*.ts, src/helper/**/*.ts"
 ---
 # Chatot Backend Patterns
 
