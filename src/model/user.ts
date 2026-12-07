@@ -98,7 +98,6 @@ export const default_schema: Default.Schema = new Schema
 		// 微信标识符
 		wxopenid: {
 			type    : database.SensitiveSchemaType,
-			unique  : true,
 			required: true,
 			trim    : true,
 
@@ -107,7 +106,6 @@ export const default_schema: Default.Schema = new Schema
 		// 微信会话
 		wxsession: {
 			type    : database.SensitiveSchemaType,
-			unique  : true,
 			required: true,
 			trim    : true,
 
@@ -199,6 +197,38 @@ default_schema.index(
 		// eslint-disable-next-line @typescript-eslint/naming-convention
 		partialFilterExpression: {
 			$and: [{ weapp: { $exists: true } }, { phone: { $exists: true } }],
+
+		},
+
+	},
+
+)
+
+default_schema.index(
+	{ wxopenid: 1 },
+
+	{
+		unique: true,
+
+		// eslint-disable-next-line @typescript-eslint/naming-convention
+		partialFilterExpression: {
+			wxopenid: { $gt: '' },
+
+		},
+
+	},
+
+)
+
+default_schema.index(
+	{ wxsession: 1 },
+
+	{
+		unique: true,
+
+		// eslint-disable-next-line @typescript-eslint/naming-convention
+		partialFilterExpression: {
+			wxsession: { $gt: '' },
 
 		},
 
