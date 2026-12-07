@@ -237,23 +237,12 @@ router.get(
 		await suspect.set('active', true)
 
 		await suspect.set(
-			'scope.lock',
-
-			{ $ne: true },
-
-			suspect.has('scope') === false,
+			'scope.lock', { $ne: true }, { when: suspect.has('scope') === false },
 
 		)
 
 		await suspect.set(
-			'scope.lock',
-
-			false,
-
-			suspect.has(
-				'scope', { empty: false },
-
-			),
+			'scope.lock', false, { when: suspect.exist('scope') },
 
 		)
 

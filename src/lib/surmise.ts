@@ -266,6 +266,12 @@ export class Dossier<T extends Record<PropertyKey, unknown> >
 
 	}
 
+	exist (key: keyof T): boolean
+	{
+		return this.has(key, { empty: false })
+
+	}
+
 	get (): T
 
 	get <K extends keyof T> (key: K): T[K]
@@ -319,11 +325,16 @@ export class Dossier<T extends Record<PropertyKey, unknown> >
 
 		value: T[K] | Promise<T[K]> | ( (v: Partial<T>) => T[K] | Promise<T[K]>),
 
-		when?: InferOption['when'],
+		option?: {
+			when?: InferOption['when']
+
+		},
 
 	)
 	: Promise<void>
 	{
+		let when = option?.when
+
 		if (detective.is_any_function(when) )
 		{
 			when = when()
